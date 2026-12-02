@@ -36,7 +36,7 @@
     "twitter-api-v2": "^1.14.0",
     "winston": "^3.8.2",
     "word-list-json": "^0.2.0",
-    "ws": "^8.18.0"
+    "ws": "^8.23.1"
   },
   "optionalDependencies": {
     "onnxruntime-node": "1.21.1"
@@ -62,8 +62,13 @@
     "systeminformation": ">=5.33.7",
     "flatted": "$flatted",
     "handlebars": ">=4.7.10",
-    "glob": "^14.0.2",
-    "minimatch": "^11.0.4",
+    "cross-spawn": "7.1.2",
+    "glob": "14.0.7",
+    "minimatch": "11.0.10",
+    "ws": "$ws",
+    "onnxruntime-node": {
+      "tar": "8.0.5"
+    },
     "pm2": {
       "js-yaml": "4.3.2"
     }
