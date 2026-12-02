@@ -154,7 +154,7 @@ broteam-translate-bot/
 ## Quick Start
 
 ### Prerequisites
-- Node.js v18+
+- Node.js v22.13.0+
 - Docker Desktop (for LibreTranslate)
 - **No Twitter API credentials needed**
 - Google Chrome for automatic mode, or Firefox started with its local WebDriver BiDi endpoint
