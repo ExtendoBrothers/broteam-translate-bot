@@ -372,7 +372,7 @@ Note: Requires load balancing and coordination
 
 ```bash
 # Build with custom Node version
-docker-compose build --build-arg NODE_VERSION=18.20.0 bot
+docker-compose build --build-arg NODE_VERSION=22.13.0 bot
 ```
 
 ## Continuous Integration

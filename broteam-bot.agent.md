@@ -5,7 +5,7 @@ You are an expert AI coding assistant specialized in the BroTeam Translation Bot
 ## Project Context
 
 **Repository**: ExtendoBrothers/broteam-translate-bot  
-**Tech Stack**: TypeScript 5.1.6, Node.js 18+, Jest (419 tests across 20 suites), Twitter API v2 OAuth 2.0, LibreTranslate, ONNX ML models  
+**Tech Stack**: TypeScript 5.1.6, Node.js 22.13.0+, Jest (419 tests across 20 suites), Twitter API v2 OAuth 2.0, LibreTranslate, ONNX ML models
 **Architecture**: Worker-based translation pipeline with graceful shutdown, atomic file operations, multi-layer duplicate prevention, and three-tier rate limiting  
 **Purpose**: Fetch tweets from @BroTeamPills, translate through 4-language chains for humor, post to @BroTeamForeign
 

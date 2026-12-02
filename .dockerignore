@@ -36,7 +36,8 @@ translation-logs/
 models/
 
 # Scripts not needed in production
-scripts/
+scripts/*
+!scripts/check-runtime-imports.js
 examine-content.js
 extract-objects.js
 fix-jsonl.js

@@ -1,5 +1,6 @@
-# Use Node.js 18 LTS as base image
-FROM node:18-alpine
+# Use Node.js 22 LTS as base image
+ARG NODE_VERSION=22
+FROM node:${NODE_VERSION}-alpine
 
 # Set working directory
 WORKDIR /app
@@ -16,6 +17,7 @@ RUN npm ci
 
 # Copy source code
 COPY src ./src
+COPY scripts/check-runtime-imports.js ./scripts/check-runtime-imports.js
 
 # Build TypeScript and prune devDependencies
 RUN npm run build && npm prune --production

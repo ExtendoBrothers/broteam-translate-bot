@@ -3,6 +3,16 @@ jest.mock('puppeteer-core', () => ({
   default: { connect: jest.fn(), launch: jest.fn() },
   TimeoutError: class TimeoutError extends Error {},
 }));
+jest.mock('../src/utils/puppeteer', () => {
+  const puppeteer = jest.requireMock('puppeteer-core');
+  return {
+    loadPuppeteer: jest.fn(async () => ({
+      connect: puppeteer.default.connect,
+      launch: puppeteer.default.launch,
+      TimeoutError: puppeteer.TimeoutError,
+    })),
+  };
+});
 jest.mock('../src/server/firefoxConnection', () => ({ connectToFirefox: jest.fn() }));
 jest.mock('../src/utils/logger', () => ({
   logger: { info: jest.fn(), warn: jest.fn(), error: jest.fn() },

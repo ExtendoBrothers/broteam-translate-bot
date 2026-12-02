@@ -1,6 +1,7 @@
-import puppeteer, { Browser, ConnectionTransport } from 'puppeteer-core';
+import type { Browser, ConnectionTransport } from 'puppeteer-core';
 import WebSocket from 'ws';
 import { logger } from '../utils/logger';
+import { loadPuppeteer } from '../utils/puppeteer';
 
 export async function connectToFirefox(endpoint: string): Promise<Browser> {
   const socket = new WebSocket(endpoint, { handshakeTimeout: 10_000 });
@@ -18,6 +19,7 @@ export async function connectToFirefox(endpoint: string): Promise<Browser> {
   });
 
   try {
+    const puppeteer = await loadPuppeteer();
     return await puppeteer.connect({ transport, protocol: 'webDriverBiDi', defaultViewport: null });
   } catch (error) {
     socket.terminate();
