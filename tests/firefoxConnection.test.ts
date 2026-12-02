@@ -1,11 +1,15 @@
 jest.mock('../src/utils/logger', () => ({
   logger: { warn: jest.fn(), error: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
+jest.mock('../src/utils/puppeteer', () => ({
+  loadPuppeteer: jest.fn(),
+}));
 
 import { AddressInfo } from 'net';
-import puppeteer, { ConnectionTransport } from 'puppeteer-core';
+import type { ConnectionTransport } from 'puppeteer-core';
 import { WebSocketServer } from 'ws';
 import { connectToFirefox } from '../src/server/firefoxConnection';
+import { loadPuppeteer } from '../src/utils/puppeteer';
 
 describe('Firefox connection', () => {
   afterEach(() => jest.restoreAllMocks());
@@ -36,7 +40,7 @@ describe('Firefox connection', () => {
       });
     });
 
-    jest.spyOn(puppeteer, 'connect').mockImplementation(async options => {
+    const connect = jest.fn(async options => {
       expect(options.protocol).toBe('webDriverBiDi');
       const transport = options.transport as ConnectionTransport;
 
@@ -53,6 +57,7 @@ describe('Firefox connection', () => {
         transport.send(JSON.stringify(statusRequest));
       });
     });
+    jest.mocked(loadPuppeteer).mockResolvedValue({ connect } as never);
 
     try {
       const endpoint = `ws://127.0.0.1:${(server.address() as AddressInfo).port}/session`;
@@ -75,9 +80,11 @@ describe('Firefox connection', () => {
 
   it('closes failed connection attempts when another automation session is active', async () => {
     // Real puppeteer-core is ESM-only and cannot be loaded by Jest, so simulate its rejection of the busy session.
-    jest.spyOn(puppeteer, 'connect').mockRejectedValue(
-      new Error('session not created: Maximum number of active sessions'),
-    );
+    jest.mocked(loadPuppeteer).mockResolvedValue({
+      connect: jest.fn().mockRejectedValue(
+        new Error('session not created: Maximum number of active sessions'),
+      ),
+    } as never);
     const server = new WebSocketServer({ host: '127.0.0.1', port: 0 });
     await new Promise<void>(resolve => server.once('listening', resolve));
     const closed: Promise<void>[] = [];

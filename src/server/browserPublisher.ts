@@ -1,7 +1,8 @@
 /* global document */
 import * as path from 'path';
-import puppeteer, { Browser, HTTPResponse, Page, TimeoutError } from 'puppeteer-core';
+import type { Browser, HTTPResponse, Page } from 'puppeteer-core';
 import { config } from '../config';
+import { loadPuppeteer } from '../utils/puppeteer';
 import { splitTweet } from '../utils/tweetSplitter';
 import { logger } from '../utils/logger';
 import { connectToFirefox } from './firefoxConnection';
@@ -72,6 +73,7 @@ export class BrowserPublisher {
         this.browser = await connectToFirefox(endpoint);
         this.attached = true;
       } else {
+        const puppeteer = await loadPuppeteer();
         this.browser = await puppeteer.launch({
           channel: 'chrome',
           userDataDir: PROFILE,
@@ -116,6 +118,7 @@ export class BrowserPublisher {
       });
       return true;
     } catch (error) {
+      const { TimeoutError } = await loadPuppeteer();
       if (error instanceof TimeoutError) return false;
       throw error;
     }
@@ -164,6 +167,7 @@ export class BrowserPublisher {
     const chunks = this.preparedChunks.get(page);
     if (!chunks) throw new Error('Browser composer was not prepared by this publisher');
     const controller = new AbortController();
+    const { TimeoutError } = await loadPuppeteer();
     const remaining = [...chunks];
     const postIds = new Set<string>();
     let finished = false;
