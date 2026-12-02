@@ -18,17 +18,17 @@ function Write-Warn($msg) { Write-Host "!! $msg" -ForegroundColor Yellow }
 function Write-Ok($msg)   { Write-Host "OK $msg" -ForegroundColor Green }
 
 # ---------------------------------------------------------------------------
-# 1. Node.js version check (requires >=18, per package.json "engines")
+# 1. Node.js version check (keep in sync with package.json "engines")
 # ---------------------------------------------------------------------------
 Write-Step "Checking Node.js"
 $node = Get-Command node -ErrorAction SilentlyContinue
 if (-not $node) {
-    throw "Node.js not found in PATH. Install Node.js 18+ from https://nodejs.org and re-run this script."
+    throw "Node.js not found in PATH. Install Node.js 22.13.0 or newer from https://nodejs.org and re-run this script."
 }
 $nodeVersion = (node --version).TrimStart('v')
-$nodeMajor = [int]($nodeVersion.Split('.')[0])
-if ($nodeMajor -lt 18) {
-    throw "Node.js $nodeVersion detected, but v18+ is required. Install a newer version from https://nodejs.org."
+$requiredNodeVersion = [version]'22.13.0'
+if ([version]$nodeVersion -lt $requiredNodeVersion) {
+    throw "Node.js $nodeVersion detected, but v$requiredNodeVersion or newer is required. Install a newer version from https://nodejs.org."
 }
 Write-Ok "Node.js v$nodeVersion"
 

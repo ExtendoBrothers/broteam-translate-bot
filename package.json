@@ -3,7 +3,7 @@
   "private": true,
   "license": "WTFPL",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.13.0"
   },
   "main": "dist/src/index.js",
   "scripts": {
